@@ -1,0 +1,50 @@
+# Ignore de Git
+
+# Sistemas operativos
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.sublime-project
+.sublime-workspace
+
+# Node modules (si usas npm)
+node_modules/
+package-lock.json
+npm-debug.log*
+
+# Archivos del sistema
+.env
+.env.local
+.DS_Store
+
+# Carpetas de caché/build
+dist/
+build/
+.cache/
+out/
+
+# Archivos temporales
+*.tmp
+*.temp
+temp/
+tmp/
+
+# Logs
+*.log
+logs/
+
+# Respaldos
+*.backup
+*.bak
+*~
+
+# Variables de entorno
+.env
+.env.*.local

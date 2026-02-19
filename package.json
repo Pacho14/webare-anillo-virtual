@@ -1,0 +1,30 @@
+{
+  "name": "webare-anillo-virtual",
+  "version": "1.0.0",
+  "description": "Experiencia WebAR para detectar mano con MediaPipe y posicionar anillo 3D con Three.js",
+  "main": "index.html",
+  "scripts": {
+    "start": "http-server -p 8000",
+    "serve": "http-server -c-1 -o index.html",
+    "dev": "http-server -g -o index.html"
+  },
+  "keywords": [
+    "webare",
+    "mediapipe",
+    "three.js",
+    "ar",
+    "hand-detection",
+    "webgl",
+    "3d",
+    "anillo"
+  ],
+  "author": "Tu Nombre",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.0.0"
+  },
+  "optionalDependencies": {
+    "electron": "^latest",
+    "electron-packager": "^latest"
+  }
+}

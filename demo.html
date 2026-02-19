@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebAR Anillo - Demo de Anillos 3D</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        h1 {
+            font-size: 3em;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            color: #aaa;
+            margin-bottom: 30px;
+        }
+
+        .quick-start {
+            background: rgba(102, 126, 234, 0.1);
+            border: 2px solid #667eea;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        .quick-start h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quick-start ol {
+            list-style-position: inside;
+            line-height: 2;
+            color: #ddd;
+        }
+
+        .quick-start li {
+            margin-bottom: 10px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .rings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .ring-card {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            border-radius: 12px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .ring-card:hover {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .ring-preview {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .ring-card h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .ring-card p {
+            color: #aaa;
+            font-size: 0.9em;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .ring-specs {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 0.85em;
+            color: #ddd;
+            margin-bottom: 15px;
+        }
+
+        .ring-specs p {
+            margin: 5px 0;
+        }
+
+        .specs-label {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .features {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            border-radius: 12px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            margin-bottom: 50px;
+        }
+
+        .features h2 {
+            color: #667eea;
+            margin-bottom: 25px;
+            font-size: 1.8em;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .feature {
+            background: rgba(102, 126, 234, 0.05);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .feature h4 {
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+
+        .feature p {
+            color: #aaa;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        .requirements {
+            background: rgba(255, 167, 38, 0.1);
+            border: 1px solid rgba(255, 167, 38, 0.3);
+            border-radius: 12px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+            margin-bottom: 50px;
+        }
+
+        .requirements h2 {
+            color: #ffa726;
+            margin-bottom: 20px;
+        }
+
+        .requirements ul {
+            list-style: none;
+            color: #ddd;
+        }
+
+        .requirements li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .requirements li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #2ed573;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid rgba(102, 126, 234, 0.2);
+            color: #888;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .rings-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💍 WebAR Anillo Virtual</h1>
+            <p class="subtitle">MediaPipe Hands + Three.js | Experiencia inmersiva en tu navegador</p>
+        </header>
+
+        <div class="quick-start">
+            <h2>🚀 Comienza en 3 pasos</h2>
+            <ol>
+                <li><strong>Abre</strong> el archivo <code>index.html</code> en tu navegador</li>
+                <li><strong>Permite</strong> el acceso a tu cámara web</li>
+                <li><strong>Coloca</strong> tu dedo anular frente a la cámara</li>
+            </ol>
+            <button class="cta-button" onclick="location.href='index.html'">
+                ▶ Iniciar Experiencia WebAR
+            </button>
+        </div>
+
+        <div class="features">
+            <h2>✨ Características principales</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <h4>🤖 Detección IA</h4>
+                    <p>MediaPipe Hands detecta tu mano en tiempo real con precisión milimétrica</p>
+                </div>
+                <div class="feature">
+                    <h4>🎮 3D Interactivo</h4>
+                    <p>Three.js renderiza el anillo con iluminación realista y materiales PBR</p>
+                </div>
+                <div class="feature">
+                    <h4>🔄 Sincronización</h4>
+                    <p>El anillo sigue tu dedo automáticamente con rotación correcta</p>
+                </div>
+                <div class="feature">
+                    <h4>📦 GLB Personalizado</h4>
+                    <p>Carga tus propios modelos 3D en formato GLB/GLTF</p>
+                </div>
+                <div class="feature">
+                    <h4>⚡ Rendimiento</h4>
+                    <p>Optimizado para 60 FPS en navegadores modernos</p>
+                </div>
+                <div class="feature">
+                    <h4>🔐 Privacidad</h4>
+                    <p>Procesamiento 100% local, sin envío de datos a servidores</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-bottom: 50px;">
+            <h2 style="color: #667eea; margin-bottom: 30px; font-size: 1.8em;">💎 Anillos disponibles</h2>
+            <div class="rings-grid">
+                <div class="ring-card">
+                    <div class="ring-preview">💛</div>
+                    <h3>Anillo de Oro Clásico</h3>
+                    <p>Un anillo de oro tradicional con diamante facetado. Ideal para uso general y pruebas iniciales.</p>
+                    <div class="ring-specs">
+                        <p><span class="specs-label">Material:</span> Oro 24K</p>
+                        <p><span class="specs-label">Piedra:</span> Diamante octaédrico</p>
+                        <p><span class="specs-label">Metalness:</span> 0.9 | Roughness: 0.1</p>
+                    </div>
+                    <p style="font-size: 0.85em; color: #888;">Incluido por defecto</p>
+                </div>
+
+                <div class="ring-card">
+                    <div class="ring-preview">🤍</div>
+                    <h3>Anillo de Plata Moderna</h3>
+                    <p>Diseño contemporáneo en plata pura con acabado espejo. Perfecto para estilo minimalista.</p>
+                    <div class="ring-specs">
+                        <p><span class="specs-label">Material:</span> Plata esterlina</p>
+                        <p><span class="specs-label">Acabado:</span> Espejo pulido</p>
+                        <p><span class="specs-label">Metalness:</span> 0.92 | Roughness: 0.08</p>
+                    </div>
+                    <button class="cta-button" style="width: 100%;" onclick="alert('Este es un ejemplo. Crea anillos personalizados con Blender.')">Ver modelo</button>
+                </div>
+
+                <div class="ring-card">
+                    <div class="ring-preview">❤️</div>
+                    <h3>Anillo con Rubí</h3>
+                    <p>Elegante anillo de oro con gema roja. Transmite pasión y sofisticación.</p>
+                    <div class="ring-specs">
+                        <p><span class="specs-label">Material:</span> Oro amarillo 18K</p>
+                        <p><span class="specs-label">Piedra:</span> Rubí sinético</p>
+                        <p><span class="specs-label">Color gema:</span> Rojo puro (#ff0000)</p>
+                    </div>
+                    <button class="cta-button" style="width: 100%;" onclick="alert('Personaliza con tus propios modelos GLB')">Personalizar</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="requirements">
+            <h2>✓ Requisitos técnicos</h2>
+            <ul>
+                <li>Navegador moderno con WebGL (Chrome, Firefox, Edge, Safari)</li>
+                <li>Cámara web funcional</li>
+                <li>Conexión a internet (para CDN de librerías)</li>
+                <li>Permisos de cámara habilitados</li>
+                <li>GPU integrada o dedicada (para mejor rendimiento)</li>
+            </ul>
+        </div>
+
+        <div style="background: rgba(102, 126, 234, 0.1); border: 1px solid rgba(102, 126, 234, 0.3); border-radius: 12px; padding: 30px; margin-bottom: 50px; backdrop-filter: blur(10px);">
+            <h2 style="color: #667eea; margin-bottom: 20px;">📚 Documentación</h2>
+            <p style="color: #ddd; margin-bottom: 15px;">Para crear y personalizar anillos 3D, consulta:</p>
+            <ul style="list-style: none; color: #ddd;">
+                <li style="padding: 8px 0;">📖 <strong>README.md</strong> - Guía completa de uso</li>
+                <li style="padding: 8px 0;">🎨 <strong>MODEL_GUIDE.js</strong> - Cómo crear modelos en Blender</li>
+                <li style="padding: 8px 0;">💻 <strong>app.js</strong> - Código fuente documentado</li>
+            </ul>
+        </div>
+
+        <div style="background: rgba(0, 150, 136, 0.1); border: 1px solid rgba(0, 150, 136, 0.3); border-radius: 12px; padding: 30px; margin-bottom: 50px; backdrop-filter: blur(10px);">
+            <h2 style="color: #26a69a; margin-bottom: 20px;">💡 Tips para mejores resultados</h2>
+            <ul style="list-style: none; color: #ddd;">
+                <li style="padding: 8px 0;">☀️ Buena iluminación frontal</li>
+                <li style="padding: 8px 0;">📏 Mantén el dedo a 30-50cm de la cámara</li>
+                <li style="padding: 8px 0;">🎯 Fondo sin clutter detrás de tu mano</li>
+                <li style="padding: 8px 0;">📱 Dispositivo con soporte WebGL y WebRTC</li>
+                <li style="padding: 8px 0;">🖱️ Muimentos suaves para mejor seguimiento</li>
+            </ul>
+        </div>
+
+        <footer>
+            <p>Creado con ❤️ para WebAR inmersivo</p>
+            <p style="margin-top: 15px; font-size: 0.9em;">
+                Usando: MediaPipe • Three.js • WebGL • WebRTC
+            </p>
+        </footer>
+    </div>
+</body>
+</html>

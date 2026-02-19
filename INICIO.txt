@@ -1,0 +1,240 @@
+╔═══════════════════════════════════════════════════════════════╗
+║                                                               ║
+║          🎉 BIENVENIDO A WEBARE ANILLO VIRTUAL 🎉           ║
+║                                                               ║
+║     Experiencia WebAR con MediaPipe Hands + Three.js         ║
+║                                                               ║
+╚═══════════════════════════════════════════════════════════════╝
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 🚀 EMPIEZA EN 30 SEGUNDOS                                    ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+1. Doble-click en: START.html  (o index.html)
+2. Permite acceso a cámara
+3. ¡Coloca tu dedo frente a la cámara!
+
+Eso es todo. El anillo aparecerá automáticamente en tu dedo anular.
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 📁 ARCHIVOS Y SU PROPÓSITO                                   ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+🎮 PARA USAR:
+  ✓ START.html          ← Pantalla bienvenida (RECOMENDADO)
+  ✓ index.html          ← Aplicación principal
+  ✓ demo.html           ← Galeria de ejemplos
+
+📖 PARA ENTENDER:
+  ✓ INDEX.md            ← Guía rápida de orientación
+  ✓ README.md           ← Documentación completa
+  ✓ SETUP.md            ← Instalación y troubleshooting
+
+💡 PARA PERSONALIZAR:
+  ✓ CUSTOMIZATION_EXAMPLES.js  ← Ejemplos de código
+  ✓ MODEL_GUIDE.js             ← Cómo crear anillos
+  ✓ app.js                     ← Código fuente
+
+⚙️ UTILIDADES:
+  ✓ package.json        ← Dependencias (opcional)
+  ✓ validate.js         ← Script de validación
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ ✨ CARACTERÍSTICAS                                            ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+✅ Detección de mano en tiempo real (MediaPipe)
+✅ Anillo 3D que sigue tu dedo (Three.js)
+✅ Rotación automática según orientación
+✅ Carga de modelos GLB personalizados
+✅ Anillo por defecto generado proceduralmente
+✅ Panel de estado e información
+✅ Modo debug para ver landmarks
+✅ 100% procesamiento local (privacidad total)
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ ✓ REQUISITOS MÍNIMOS                                         ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+📱 Navegador:
+   • Chrome 90+
+   • Firefox 88+
+   • Edge 90+
+   • Safari 14.5+
+
+🖥️ Hardware:
+   • Cámara web
+   • Procesador dual-core
+   • GPU con soporte WebGL
+
+📡 Internet:
+   • Conexión activa (para cargar librerías)
+   • Ancho de banda mínimo
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ ❓ GUÍA RÁPIDA DE PROBLEMAS COMUNES                           ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+P: "No sale la cámara"
+R: Verifica permisos en navegador. Lee SETUP.md
+
+P: "No detecta mi mano"
+R: Mejora iluminación. Acerca la mano. Lee SETUP.md
+
+P: "Quiero cambiar el anillo"
+R: Dos opciones:
+   1. Crear en Blender → ver MODEL_GUIDE.js
+   2. Cargar GLB personalizado → botón en app
+
+P: "¿Funciona en móvil?"
+R: Sí, en Android Chrome e iOS Safari 14.5+
+
+P: "¿Se envían datos a servidores?"
+R: NO. Todo se procesa localmente en tu navegador.
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 📚 LECTURA RECOMENDADA                                       ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+1️⃣  PRIMERA VEZ:
+    → Abre START.html o index.html
+    → Prueba la app
+    → Si funciona, ¡excelente!
+
+2️⃣  ENTENDER MEJOR:
+    → Lee INDEX.md (5 min)
+    → Lee README.md (10 min)
+    → Entiende la estructura
+
+3️⃣  PERSONALIZAR:
+    → Consulta CUSTOMIZATION_EXAMPLES.js
+    → O MODEL_GUIDE.js si quieres nuevo anillo
+    → Edita app.js directamente si sabes JavaScript
+
+4️⃣  RESOLVER PROBLEMAS:
+    → Lee SETUP.md sección "Troubleshooting"
+    → Abre consola (F12) en navegador
+    → Busca mensajes de error rojos
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 🎯 OBJETIVO DE CADA ARCHIVO                                  ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+app.js (450+ líneas)
+  → MediaPipe para detectar mano
+  → Three.js para renderizar 3D
+  → Sincronización posición/rotación anillo
+  → Carga de modelos GLB
+
+index.html
+  → Interfaz gráfica
+  → Panel de control
+  → Canvas para video y 3D
+  → Estilos CSS modernos
+
+README.md
+  → Manual de usuario completo
+  → Explicación de características
+  → Guía de uso
+  → Troubleshooting
+
+MODEL_GUIDE.js
+  → Cómo crear anillos en Blender
+  → Ejemplos de geometrías
+  → Exportación GLB
+  → Medidas de anillos reales
+
+CUSTOMIZATION_EXAMPLES.js
+  → Ejemplos de código para cambiar:
+    - Colores y materiales
+    - Geometrías
+    - Animaciones
+    - Iluminación
+    - Detección de otros dedos
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 🔧 CONTROLES EN LA APP                                       ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+📤 Cargar Anillo GLB
+   → Selecciona archivo .glb que creaste
+   → Se carga automáticamente
+
+🔍 Debug On/Off
+   → Muestra/oculta landmarks de mano
+   → Útil para ver si se detecta correctamente
+
+🔄 Reiniciar
+   → Recarga completamente la aplicación
+   → Úsalo si algo se comporta raro
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 🚀 PRÓXIMOS PASOS RECOMENDADOS                               ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+PASO 1: PROBAR (2-3 minutos)
+   → Abre START.html o index.html
+   → Permite cámara
+   → Coloca tu mano frente
+   → ¡Disfruta el anillo virtual!
+
+PASO 2: ENTENDER (5-10 minutos)
+   → Lee INDEX.md para orientarte
+   → Lee README.md para entender mejor
+   → Practica con los controles
+
+PASO 3: PERSONALIZAR (30+ minutos)
+   → Opción A: Crear anillo en Blender
+     - Escucha MODEL_GUIDE.js
+     - Instala Blender (gratis)
+     - Crea tu anillo
+     - Exporta como GLB
+     - Carga en app
+   
+   → Opción B: Modificar código
+     - Edita app.js directamente
+     - O usa ejemplos en CUSTOMIZATION_EXAMPLES.js
+     - Personaliza colores, materiales, etc.
+
+PASO 4: COMPARTIR
+   → Muestra a otros tu experiencia
+   → ¡Que disfruten el WebAR!
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 💡 CONSEJOS PARA MEJOR RENDIMIENTO                           ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+☀️  Buena iluminación: frontal, sin sombras
+📏 Distancia óptima: 30-50 cm de cámara
+🎯 Contraste: mano clara sobre fondo oscuro (o viceversa)
+📱 Navegador recomendado: Chrome
+🔌 Conexión estable
+🖥️  GPU hardware activada
+🎮 Mueve la mano suavemente (no brusco)
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 📞 SOPORTE                                                   ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+Si necesitas ayuda:
+1. Abre consola (F12) y busca mensajes de error
+2. Lee SETUP.md sección "Troubleshooting"
+3. Activa modo debug (🔍) para más información
+4. Verifica requisitos (navegador actualizado, etc.)
+
+Librerías documentación:
+• MediaPipe: https://google.github.io/mediapipe/
+• Three.js: https://threejs.org/docs/
+
+╔═══════════════════════════════════════════════════════════════╗
+║                                                               ║
+║                   ¡LISTO PARA EMPEZAR!                      ║
+║                                                               ║
+║         Abre START.html o index.html en tu navegador         ║
+║                                                               ║
+║              Disfruta tu experiencia WebAR 🎉                ║
+║                                                               ║
+╚═══════════════════════════════════════════════════════════════╝
+
+Creado con ❤️ para WebAR inmersivo
+Abril 2026 | MediaPipe + Three.js | Versión 1.0

@@ -1,0 +1,234 @@
+═══════════════════════════════════════════════════════════════
+                    ¡BIENVENIDO! 👋
+═══════════════════════════════════════════════════════════════
+
+Tu experiencia WebAR "ANILLO VIRTUAL" está LISTA PARA USAR.
+
+Creada con: MediaPipe Hands + Three.js + WebGL
+
+═══════════════════════════════════════════════════════════════
+                    🚀 EMPIEZA AHORA
+═══════════════════════════════════════════════════════════════
+
+1) OPCIÓN RÁPIDA (Recomendado):
+   → Abre el archivo: START.html
+   
+2) OPCIÓN ALTERNATIVA:
+   → Abre el archivo: index.html
+
+3) Para ver galería de ejemplos:
+   → Abre el archivo: demo.html
+
+═══════════════════════════════════════════════════════════════
+                    ✅ QUÉ OBTIENES
+═══════════════════════════════════════════════════════════════
+
+✓ Detección de mano con IA (MediaPipe)
+✓ Anillo 3D que sigue tu dedo (Three.js)
+✓ Rotación automática según orientación
+✓ Carga de modelos 3D personalizados
+✓ Panel de control intuitivo
+✓ 100% privacidad (procesamiento local)
+
+═══════════════════════════════════════════════════════════════
+                    📁 ARCHIVOS DEL PROYECTO
+═══════════════════════════════════════════════════════════════
+
+🎮 PARA EJECUTAR:
+   START.html .............. Pantalla bienvenida (MEJOR)
+   index.html .............. Aplicación principal
+   demo.html ............... Galería de ejemplos
+
+📖 DOCUMENTACIÓN:
+   INICIO.txt .............. Este archivo
+   INDEX.md ................ Guía de orientación rápida
+   README.md ............... Manual completo (LEE ESTO)
+   SETUP.md ................ Instalación + troubleshooting
+
+💡 PERSONALIZACIÓN:
+   CUSTOMIZATION_EXAMPLES.js  Ejemplos de código para modificar
+   MODEL_GUIDE.js ............ Cómo crear anillos en Blender
+   app.js .................... Código fuente principal
+
+⚙️ UTILIDADES:
+   package.json ............ Dependencias (opcional)
+   validate.js ............ Script de validación
+
+═══════════════════════════════════════════════════════════════
+                    📝 PASO A PASO RÁPIDO
+═══════════════════════════════════════════════════════════════
+
+1. Abre START.html (doble-click)
+2. Se abre tu navegador automáticamente
+3. Haz clic en "Iniciar Experiencia"
+4. Permite acceso a cámara (popup)
+5. Coloca tu dedo anular frente a la cámara
+6. ¡El anillo aparecerá automáticamente!
+
+═══════════════════════════════════════════════════════════════
+                    ⚠️ REQUISITOS MÍNIMOS
+═══════════════════════════════════════════════════════════════
+
+✓ Navegador moderno:
+  - Chrome 90+
+  - Firefox 88+
+  - Edge 90+
+  - Safari 14.5+
+
+✓ Hardware:
+  - Cámara web
+  - Conexión internet (para cargar librerías)
+
+✓ Entorno:
+  - Buena iluminación
+  - Fondo relativamente limpio
+
+═══════════════════════════════════════════════════════════════
+                    ❓ MI NAVEGADOR NO FUNCIONA
+═══════════════════════════════════════════════════════════════
+
+Si no funciona:
+
+1. Verifica que usas Chrome, Firefox, Edge o Safari
+   → Descarga Chrome si no lo tienes
+
+2. Asegúrate que permitiste acceso a cámara
+   → Busca 🔒 en la barra de dirección
+   → Busca "Cámara"
+   → Selecciona "Permitir"
+
+3. Mejora iluminación (muy importante)
+   → Acércate a una ventana o lámpara
+
+4. Lee SETUP.md si persiste el problema
+   → Tiene soluciones detalladas
+
+═══════════════════════════════════════════════════════════════
+                    📚 PRÓXIMOS PASOS
+═══════════════════════════════════════════════════════════════
+
+NIVEL 1 - PROBAR (2 minutos):
+   → Abre START.html
+   → Permite cámara
+   → Disfruta del anillo por defecto
+
+NIVEL 2 - ENTENDER (10 minutos):
+   → Lee INDEX.md (orientación)
+   → Lee README.md (documentación completa)
+   → Practica con los botones
+
+NIVEL 3 - PERSONALIZAR (30+ minutos):
+   
+   Opción A - Crear tu propio anillo:
+   → Lee MODEL_GUIDE.js
+   → Instala Blender (gratis: www.blender.org)
+   → Crea un anillo
+   → Exporta como .glb
+   → Carga en la app (botón "📤 Cargar Anillo GLB")
+   
+   Opción B - Modificar código:
+   → Lee CUSTOMIZATION_EXAMPLES.js
+   → Edita app.js (con editor de texto)
+   → Cambia colores, materiales, etc.
+
+NIVEL 4 - COMPARTIR:
+   → Muestra a otros
+   → ¡Que disfruten el WebAR!
+
+═══════════════════════════════════════════════════════════════
+                    🎮 CONTROLES EN LA APP
+═══════════════════════════════════════════════════════════════
+
+📤 Cargar Anillo GLB
+   → Carga un anillo personalizado que creaste
+
+🔍 Debug On/Off
+   → Muestra los puntos de detección de mano
+   → Útil para entender cómo funciona
+
+🔄 Reiniciar
+   → Recarga la aplicación si algo falla
+
+═══════════════════════════════════════════════════════════════
+                    💡 CONSEJOS IMPORTANTES
+═══════════════════════════════════════════════════════════════
+
+1. ILUMINACIÓN:
+   → Es la clave del éxito
+   → Buena luz frontal
+   → Evita contraluces
+
+2. DISTANCIA:
+   → 30-50 cm de la cámara es ideal
+   → Ni más cerca ni más lejos
+
+3. MOVIMIENTO:
+   → Mueve la mano lentamente
+   → Evita movimientos bruscos
+   → La app necesita estabilidad
+
+4. NAVEGADOR:
+   → Chrome funciona mejor que otros
+   → Mantén actualizado tu navegador
+   → Cierra otras pestañas pesadas
+
+5. PRIVACIDAD:
+   → Todo se procesa localmente
+   → NO se envían datos a servidores
+   → Solo tu navegador tiene acceso
+
+═══════════════════════════════════════════════════════════════
+                    🆘 PROBLEMAS COMUNES
+═══════════════════════════════════════════════════════════════
+
+P: "El archivo no abre"
+R: Probablemente necesitas navegador mejor.
+   Descarga Chrome desde: www.google.com/chrome
+
+P: "No me pide cámara"
+R: El navegador podría bloquearla.
+   Abre SETUP.md y busca "Permisos de Cámara"
+
+P: "No detecta mi mano"
+R: Tres cosas comunes:
+   1. Mejora iluminación (más luz)
+   2. Acerca más la mano (30-50 cm)
+   3. Fondo limpio atrás de tu mano
+
+P: "Muy lento o entrecortado"
+R: Reduce carga:
+   1. Cierra otras pestañas/apps
+   2. Mejora conexión internet
+   3. Usa Chrome (mejor optimizado)
+
+P: "¿Necesito internet?"
+R: Sí, pero solo para cargar librerías la 1ª vez.
+   Después "podría" funcionar sin internet.
+
+═══════════════════════════════════════════════════════════════
+                    📞 MÁS AYUDA
+═══════════════════════════════════════════════════════════════
+
+Lee estos archivos en orden:
+1. INICIO.txt ........... (Este archivo)
+2. START.html ........... (Para empezar)
+3. INDEX.md ............. (Orientación)
+4. README.md ............ (Guía completa)
+5. SETUP.md ............ (Troubleshooting)
+
+═══════════════════════════════════════════════════════════════
+                    🎉 ¡LISTO!
+═══════════════════════════════════════════════════════════════
+
+TODO ESTÁ CONFIGURADO Y LISTO PARA USAR.
+
+Simplemente:
+1. Abre START.html (o index.html)
+2. Permite cámara
+3. ¡Coloca tu dedo!
+
+═══════════════════════════════════════════════════════════════
+
+Disfruta tu experiencia WebAR 🎉
+Creado con MediaPipe + Three.js
+Febrero 2026
