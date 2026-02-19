@@ -139,6 +139,7 @@ async function initMediaPipe() {
 
 async function initCamera() {
     console.log('📷 Inicializando cámara...');
+    updateStatus('cameraStatus', 'Solicitando acceso...', false);
 
     const camera_utils = window;
     const cameraConstraints = {
@@ -153,19 +154,63 @@ async function initCamera() {
     try {
         const stream = await navigator.mediaDevices.getUserMedia(cameraConstraints);
         video.srcObject = stream;
+        console.log('✓ Stream de cámara obtenido');
 
         video.onloadedmetadata = () => {
+            console.log('✓ Metadata de video cargada');
             canvasElement.width = video.videoWidth;
             canvasElement.height = video.videoHeight;
             threeCanvas.width = video.videoWidth;
             threeCanvas.height = video.videoHeight;
+            
+            // Mostrar que cámara está activa
+            updateStatus('cameraStatus', 'Activa ✓', true);
+            console.log('📷 Cámara iniciada: ' + video.videoWidth + 'x' + video.videoHeight);
 
             // Enviar a MediaPipe
             hands.send({ image: video });
         };
+
+        video.onerror = () => {
+            const errorMsg = 'Error al leer el stream de video';
+            console.error('❌ ' + errorMsg);
+            updateStatus('cameraStatus', 'Error en stream', false);
+            showErrorModal(
+                '❌ Error de Cámara',
+                errorMsg,
+                'Intenta:\n1. Recarga la página (F5)\n2. Verifica que otro navegador no usa la cámara\n3. Cierra aplicaciones como Zoom o Skype'
+            );
+        };
+
     } catch (err) {
-        console.error('❌ Error de cámara:', err);
-        updateStatus('cameraStatus', 'Error de acceso', false);
+        console.error('❌ Error de cámara:', err.name, err.message);
+        
+        // Diagnóstico del tipo de error
+        let errorMsg = 'Error desconocido';
+        let suggestion = '';
+        
+        if (err.name === 'NotAllowedError') {
+            errorMsg = '❌ Permiso denegado - No permitiste acceso a la cámara';
+            suggestion = 'Soluciones:\n1. Recarga la página (F5)\n2. Haz clic en "PERMITIR" en el popup\n3. O abre Configuración → Privacidad → Cámara\n4. Asegúrate que tu navegador está habilitado';
+        } else if (err.name === 'NotFoundError') {
+            errorMsg = '❌ Cámara no detectada';
+            suggestion = 'Soluciones:\n1. Verifica que tengas una cámara conectada (USB)\n2. Revisa Administrador de Dispositivos en Windows\n3. Intenta en otro puerto USB';
+        } else if (err.name === 'NotReadableError') {
+            errorMsg = '❌ Cámara ocupada por otra aplicación';
+            suggestion = 'Soluciones:\n1. Cierra estas apps: Zoom, Teams, Skype, Meet, OBS\n2. Cierra otras pestañas que usen cámara\n3. Intenta en otro navegador\n4. Reinicia tu computadora';
+        } else if (err.name === 'SecurityError') {
+            errorMsg = '❌ Error de seguridad - Contexto inseguro';
+            suggestion = 'Soluciones:\n1. Asegúrate de usar HTTPS (URL segura)\n2. Abre en navegador incógnito (Ctrl+Shift+N)\n3. Intenta en otro navegador';
+        } else if (err.name === 'TypeError') {
+            errorMsg = '❌ Navegador no soportado';
+            suggestion = 'Soluciones:\n1. Actualiza tu navegador a la última versión\n2. Intenta Chrome 90+, Firefox 88+, o Edge 90+\n3. Safari en Mac también funciona (14.5+)';
+        }
+        
+        updateStatus('cameraStatus', 'Error de cámara', false);
+        console.error('Tipo de error:', err.name);
+        console.error('Mensaje:', err.message);
+        
+        showErrorModal(errorMsg, '', suggestion);
     }
 }
 
@@ -463,6 +508,10 @@ function animationLoop() {
 // UTILIDADES DE UI
 // ============================================
 
+// ============================================
+// UTILIDADES DE UI
+// ============================================
+
 function updateStatus(elementId, text, isActive) {
     const element = document.getElementById(elementId);
     if (element) {
@@ -486,6 +535,25 @@ function updateRingStatus(text, isActive) {
     } else {
         element.classList.remove('loaded');
     }
+}
+
+function showErrorModal(title, message, suggestions) {
+    const modal = document.getElementById('errorModal');
+    const messageEl = document.getElementById('errorMessage');
+    const suggestionsEl = document.getElementById('errorSuggestions');
+    
+    messageEl.textContent = message;
+    
+    if (suggestions) {
+        suggestionsEl.innerHTML = '<strong>Soluciones:</strong><br>' + 
+            suggestions.split('\n').map(s => s.trim()).filter(s => s).join('<br>');
+    }
+    
+    // Ocultar loading
+    document.getElementById('loading').style.display = 'none';
+    
+    // Mostrar modal
+    modal.style.display = 'block';
 }
 
 function toggleDebug() {
